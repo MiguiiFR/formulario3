@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<h1>Contraseña</h1>
+<form action="procesa.php" method="post" onsubmit=" return validaFormulario()">
+    <label for="usuario">Usuario:</label>
+    <input type="text" name="usuario" id="usuario">
+    <br>
+<label for="contrasena1">Contraseña</label>
+<input type="password" name="contrasena1" id="contrasena1">
+<br>
+<label for="contrasena2">Repita Contraseña</label>
+<input type="password" name="contrasena2" id="contrasena2">
+<br>
+<input type="submit" value="Enviar">
+</form>
+<script>
+        function validaFormulario(){
+        let usuario=document.getElementById("usuario").value;
+        let contrasena1=document.getElementById("contrasena1").value;
+        let contrasena2=document.getElementById("contrasena2").value;
+        if (usuario.length<5) {
+        alert ("El usuario no puede tener menos de 5 caracteres");
+    return false;
+    }
+    
+
+        if (contrasena1 != contrasena2){
+        alert ("La contraseña debe ser la misma");
+    return false;    
+    }
+        return true;
+    }
+</script>
+
+
+</body>
+</html>
